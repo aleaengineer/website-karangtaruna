@@ -14,7 +14,7 @@
                         <th class="pb-3 text-gray-400 font-medium">Kategori</th>
                         <th class="pb-3 text-gray-400 font-medium">Status</th>
                         <th class="pb-3 text-gray-400 font-medium">Tanggal</th>
-                        <th class="pb-3 text-gray-400 font-medium">Aksi</th>
+                        <th class="pb-3 text-gray-400 font-medium text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -33,7 +33,7 @@
                             @endif
                         </td>
                         <td class="py-3 pr-4 text-gray-400">{{ $item->created_at->format('d M Y') }}</td>
-                        <td class="py-3 flex items-center gap-2">
+                        <td class="py-3 flex items-center justify-end gap-2">
                             <a href="{{ route('admin.berita.edit', $item) }}" class="text-accent hover:underline text-xs">Edit</a>
                             <form method="POST" action="{{ route('admin.berita.destroy', $item) }}" onsubmit="return confirm('Hapus berita ini?')">
                                 @csrf @method('DELETE')

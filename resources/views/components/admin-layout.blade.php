@@ -20,12 +20,49 @@
         .admin-link.logout { color: #6b7280; }
         .admin-link.logout:hover { color: #d1d5db; background-color: rgba(255,255,255,0.04); }
         .admin-card { background-color: #1A1A1A; border: 1px solid #1f2937; border-radius: 0.75rem; padding: 1.5rem; }
+
+        #admin-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 40;
+            height: 100vh;
+            width: 16rem;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        #admin-sidebar.open {
+            transform: translateX(0);
+        }
+        #sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 30;
+            display: none;
+        }
+        #sidebar-overlay.open {
+            display: block;
+        }
+
+        @media (min-width: 1024px) {
+            #admin-sidebar {
+                position: sticky;
+                transform: translateX(0);
+            }
+            #sidebar-overlay {
+                display: none !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-dark text-[#F8F9FA] antialiased font-sans">
-    <div class="min-h-screen flex">
+    <div class="min-h-screen flex lg:flex-row">
+        {{-- Overlay --}}
+        <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
         {{-- Sidebar --}}
-        <aside class="admin-sidebar w-64 shrink-0 border-r border-gray-800 flex flex-col">
+        <aside id="admin-sidebar" class="admin-sidebar shrink-0 border-r border-gray-800 flex flex-col">
             <div class="flex items-center h-16 px-4 border-b border-gray-800 shrink-0">
                 <a href="/" class="flex items-center gap-3">
                     <img src="{{ asset('images/logo-karang-taruna.png') }}" alt="Logo" class="h-8 w-auto">
@@ -85,15 +122,18 @@
         </aside>
 
         {{-- Main Content --}}
-        <div class="flex-1 flex flex-col min-h-screen">
-            <header class="bg-dark-card border-b border-gray-800 px-6 py-4 flex items-center justify-between gap-4">
-                <div class="flex-1 min-w-0">
+        <div class="flex-1 flex flex-col min-h-screen min-w-0">
+            <header class="bg-dark-card border-b border-gray-800 px-4 lg:px-6 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 flex-1 min-w-0">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Toggle sidebar">
+                        <svg id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
                     @if (isset($header))
-                        <div class="text-xl font-display font-bold text-white">{{ $header }}</div>
+                        <div class="text-xl font-display font-bold text-white truncate">{{ $header }}</div>
                     @endif
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
-                    <div class="text-sm text-gray-400">
+                    <div class="text-sm text-gray-400 hidden sm:block">
                         {{ Auth::user()->name }}
                     </div>
                     <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
@@ -101,11 +141,18 @@
                     </div>
                 </div>
             </header>
-            <main class="flex-1 p-6">
+            <main class="flex-1 p-4 lg:p-6">
                 {{ $slot }}
             </main>
         </div>
     </div>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('admin-sidebar').classList.toggle('open');
+            document.getElementById('sidebar-overlay').classList.toggle('open');
+            document.body.classList.toggle('overflow-hidden');
+        }
+    </script>
     @stack('scripts')
 </body>
 </html>

@@ -13,7 +13,7 @@
                         <th class="pb-3 text-gray-400 font-medium">Nama</th>
                         <th class="pb-3 text-gray-400 font-medium">Jabatan</th>
                         <th class="pb-3 text-gray-400 font-medium">Status</th>
-                        <th class="pb-3 text-gray-400 font-medium">Aksi</th>
+                        <th class="pb-3 text-gray-400 font-medium text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -28,7 +28,7 @@
                                 <span class="text-xs text-gray-500">Tidak Aktif</span>
                             @endif
                         </td>
-                        <td class="py-3 flex items-center gap-2">
+                        <td class="py-3 flex items-center justify-end gap-2">
                             <a href="{{ route('admin.anggota.edit', $item) }}" class="text-accent hover:underline text-xs">Edit</a>
                             <form method="POST" action="{{ route('admin.anggota.destroy', $item) }}" onsubmit="return confirm('Hapus anggota ini?')">
                                 @csrf @method('DELETE')

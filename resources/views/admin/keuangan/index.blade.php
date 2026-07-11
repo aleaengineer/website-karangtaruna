@@ -36,7 +36,7 @@
                         <th class="pb-3 text-gray-400 font-medium">Keterangan</th>
                         <th class="pb-3 text-gray-400 font-medium">Jenis</th>
                         <th class="pb-3 text-gray-400 font-medium text-right">Jumlah</th>
-                        <th class="pb-3 text-gray-400 font-medium">Aksi</th>
+                        <th class="pb-3 text-gray-400 font-medium text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -52,7 +52,7 @@
                         <td class="py-3 pr-4 text-right {{ $item->type == 'income' ? 'text-accent' : 'text-primary' }}">
                             Rp {{ number_format($item->amount, 0, ',', '.') }}
                         </td>
-                        <td class="py-3 flex items-center gap-2">
+                        <td class="py-3 flex items-center justify-end gap-2">
                             <a href="{{ route('admin.keuangan.edit', $item) }}" class="text-accent hover:underline text-xs">Edit</a>
                             <form method="POST" action="{{ route('admin.keuangan.destroy', $item) }}" onsubmit="return confirm('Hapus transaksi ini?')">
                                 @csrf @method('DELETE')

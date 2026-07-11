@@ -14,7 +14,7 @@
                         <th class="pb-3 text-gray-400 font-medium">Tanggal</th>
                         <th class="pb-3 text-gray-400 font-medium">Waktu</th>
                         <th class="pb-3 text-gray-400 font-medium">Lokasi</th>
-                        <th class="pb-3 text-gray-400 font-medium">Aksi</th>
+                        <th class="pb-3 text-gray-400 font-medium text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -24,7 +24,7 @@
                         <td class="py-3 pr-4 text-gray-400">{{ $item->event_date->format('d M Y') }}</td>
                         <td class="py-3 pr-4 text-gray-400">{{ $item->time ?? '-' }}</td>
                         <td class="py-3 pr-4 text-gray-400">{{ $item->location ?? '-' }}</td>
-                        <td class="py-3 flex items-center gap-2">
+                        <td class="py-3 flex items-center justify-end gap-2">
                             <a href="{{ route('admin.agenda.edit', $item) }}" class="text-accent hover:underline text-xs">Edit</a>
                             <form method="POST" action="{{ route('admin.agenda.destroy', $item) }}" onsubmit="return confirm('Hapus agenda ini?')">
                                 @csrf @method('DELETE')
